@@ -1,0 +1,24 @@
+import { LoginOutlined } from '@ant-design/icons';
+
+const icons = {
+  LoginOutlined
+  
+};
+
+const UserRoute = {
+    id: 'user-group',
+    title: 'Users',
+    type: 'group',
+    children: [
+        {
+            id: 'user-list',
+            title: 'User List',
+            type: 'item',
+            url: '/users/list',
+            icon: icons.LoginOutlined,
+            target: false
+        }
+    ]
+};
+
+export default UserRoute;
