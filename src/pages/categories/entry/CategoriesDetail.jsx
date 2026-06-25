@@ -112,7 +112,7 @@ const CategoriesDetail = () => {
     <Box>
       {/* message */}
 
-      <Snackbar>
+      <Snackbar open={snackbar.open} autoHideDuration={4000} onClose={handleCloseSnackbar}>
         <Alert onClose={handleCloseSnackbar} severity={snackbar.severity} varient='filled' sx={{width:'100%'}}>
           {snackbar.message}
         </Alert>
