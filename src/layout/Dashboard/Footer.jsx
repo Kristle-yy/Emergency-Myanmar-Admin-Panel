@@ -1,33 +1,33 @@
-// material-ui
-import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+import { Link, Stack, Typography } from '@mui/material';
 
 export default function Footer() {
-  const footerLinkProps = { target: '_blank', variant: 'caption', sx: { color: 'text.primary' } };
   return (
-    <Stack
-      direction={{ xs: 'column', sm: 'row' }}
-      sx={{ gap: 1.5, alignItems: 'center', justifyContent: 'space-between', p: '24px 16px 0px', mt: 'auto' }}
+    <Stack 
+      direction={{ xs: 'column', sm: 'row' }} 
+      justifyContent="space-between" 
+      alignItems="center" 
+      spacing={2} 
+      sx={{ p: '24px', mt: 'auto' }}
     >
-      <Typography variant="caption">
-        &copy; All rights reserved{' '}
-        <Link href="https://codedthemes.com/" target="_blank" underline="hover">
-          CodedThemes
-        </Link>
+      {/* LEFT SIDE: Copyright text */}
+      <Typography variant="caption" color="text.secondary">
+        © {new Date().getFullYear()} All rights reserved. Built by Bunny
       </Typography>
-      <Stack direction="row" sx={{ gap: 1.5, alignItems: 'center', justifyContent: 'space-between' }}>
-        <Link href="https://codedthemes.com/hire-us/" {...footerLinkProps}>
-          Hire us
+
+      {/* RIGHT SIDE: Links */}
+      <Stack 
+        direction="row" 
+        spacing={3} 
+        justifyContent={{ xs: 'center', sm: 'flex-end' }}
+      >
+        <Link href="#" target="_blank" variant="caption" color="text.secondary">
+          About 
         </Link>
-        <Link href="https://mui.com/store/license/" {...footerLinkProps}>
-          License
+        <Link href="#" target="_blank" variant="caption" color="text.secondary">
+          Documentation
         </Link>
-        <Link href="https://mui.com/store/terms/" {...footerLinkProps}>
-          Terms
-        </Link>
-        <Link href="https://links.codedthemes.com/dAAOP" {...footerLinkProps}>
-          Figma Design System
+        <Link href="#" target="_blank" variant="caption" color="text.secondary">
+          Support
         </Link>
       </Stack>
     </Stack>

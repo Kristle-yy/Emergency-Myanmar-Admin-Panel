@@ -1,24 +1,39 @@
 import PropTypes from 'prop-types';
 
-// project imports
+// material-ui
+import { Box, Typography, Stack } from '@mui/material';
+
+// project import
 import DrawerHeaderStyled from './DrawerHeaderStyled';
-import Logo from 'components/logo';
+import LogoSection from 'components/logo';
 
 // ==============================|| DRAWER HEADER ||============================== //
 
 export default function DrawerHeader({ open }) {
+  // Remove const theme = useTheme(); since DrawerHeaderStyled grabs it internally
+
   return (
-    <DrawerHeaderStyled
-      open={open}
-      sx={{
-        minHeight: '60px',
-        width: 'initial',
-        paddingTop: '8px',
-        paddingBottom: '8px',
-        paddingLeft: open ? '24px' : 0
-      }}
-    >
-      <Logo isIcon={!open} sx={{ width: open ? 'auto' : 35, height: 35 }} />
+    // 1. Fixed line: Remove theme={theme} from here
+    <DrawerHeaderStyled open={open}>
+      
+      <Stack direction="row" spacing={1.5} alignItems="center">
+        
+        <LogoSection isIcon={!open} sx={{ width: open ? 'auto' : 35, height: 35 }} />
+        
+        {open && (
+          <Typography 
+            variant="h5" 
+            sx={{ 
+              fontWeight: 700, 
+              color: 'text.primary', // 2. Fixed line: Use the color string shortcut instead
+              letterSpacing: '0.5px'
+            }}
+          >
+            Bunny
+          </Typography>
+        )}
+
+      </Stack>
     </DrawerHeaderStyled>
   );
 }
